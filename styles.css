@@ -489,12 +489,42 @@ progress { height: .625rem; width: 100%; accent-color: var(--accent); }
 .chapter-row { display: grid; gap: .375rem; }
 .chapter-row :is(h3, h4) { margin: 0; font-size: 1rem; }
 
-.topic-button { width: 100%; justify-content: flex-start; text-align: left; }
+.topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.topic-button {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.topic-button .muted { font-size: .8rem; }
+.topic-button strong { font-size: .92rem; line-height: 1.4; }
+.topic-button:hover { background: var(--surface-alt); }
 .topic-button[aria-current="true"] { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); }
-.theory-content { overflow-wrap: anywhere; }
-.theory-content :is(h2, h3, h4):first-child { margin-top: 0; }
-.theory-content p + p { margin-top: .625rem; }
-.theory-content li + li { margin-top: .35rem; }
+.theory-content { gap: 1.25rem; overflow-wrap: anywhere; }
+.theory-content :is(h3, h4) { margin: 0; scroll-margin-top: 8.5rem; }
+.theory-content h3 { font-size: 1.35rem; }
+.theory-overview > :not(:first-child) { display: block; margin-top: .5rem; }
+.theory-outline, .theory-example {
+  padding: .75rem .875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface-alt);
+}
+.theory-outline summary { font-weight: 700; cursor: pointer; }
+.theory-outline ul, .theory-section ul { margin: .65rem 0 0; padding-left: 1.3rem; }
+.theory-outline a { display: block; padding-block: .22rem; text-underline-offset: .15rem; }
+.theory-section { padding-top: 1.05rem; border-top: 1px solid var(--border); }
+.theory-section ul { max-inline-size: 90ch; }
+.theory-section li + li { margin-top: .55rem; }
+.theory-section :is(.theory-example, small) { display: block; margin-top: .75rem; }
+.theory-example p { margin-top: .2rem; white-space: pre-line; }
 
 dialog {
   width: min(33rem, calc(100% - 2rem));
@@ -544,9 +574,13 @@ dialog :is(h2, h3) { margin-top: 0; }
   .practice-progress { grid-template-columns: auto minmax(0, 1fr) auto; }
   .practice-progress .progress-track { grid-area: auto; }
   .theory-layout { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+  .topic-list { grid-template-columns: minmax(0, 1fr); }
+  .theory-outline ul { columns: 2; column-gap: 2rem; }
+  .theory-outline li { break-inside: avoid; }
 }
 
 @media (min-width: 64em) {
+  .topic-list { position: sticky; top: 7.25rem; max-height: calc(100dvh - 8.25rem); overflow: auto; }
   .practice-layout, .exam-layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, 19.375rem); }
   .practice-layout:has(> .question-grid-panel[hidden]),
   .exam-layout:has(> .question-grid-panel[hidden]),
