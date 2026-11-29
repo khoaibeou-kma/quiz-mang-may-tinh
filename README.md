@@ -1,6 +1,6 @@
-# Trắc nghiệm Mạng máy tính
+# Ôn thi Mạng máy tính
 
-Quiz tương tác gồm **300 câu trắc nghiệm** ôn tập Mạng máy tính, chia đều cho ba chương. Mỗi câu có bốn lựa chọn, phản hồi ngay sau khi trả lời và lời giải. Các câu tính toán trình bày công thức và các bước làm.
+Trang ôn tập gồm **300 câu trắc nghiệm** chia đều cho ba chương, phần tóm tắt bài giảng và đề thi thử có bấm giờ. Mỗi câu có bốn lựa chọn và lời giải. Các câu tính toán trình bày công thức và các bước làm.
 
 **[Làm quiz trực tuyến](https://khoaibeou-kma.github.io/quiz-mang-may-tinh/)**
 
@@ -14,10 +14,11 @@ Quiz tương tác gồm **300 câu trắc nghiệm** ôn tập Mạng máy tính
 
 ## Cách sử dụng
 
-- Chọn một chương hoặc **Tổng 300** để ôn cả ba chương.
-- Lọc theo **Chưa làm**, **Có tính toán**, **Lý thuyết & bẫy** hoặc **Làm sai**.
-- Dùng **Bảng câu** để nhảy đến một câu hoặc **Đảo thứ tự** để luyện tập lại theo thứ tự khác.
-- Tiến độ được lưu trong trình duyệt cho địa chỉ đang mở. Nút **Làm lại** xóa đáp án đã chọn trong phạm vi chương hoặc bộ câu hỏi hiện tại.
+- **Lý thuyết** tóm tắt kiến thức và công thức theo từng chương, kèm nút chuyển sang câu hỏi của chương đó.
+- **Luyện tập** chấm ngay từng câu. Có thể lọc câu, đánh dấu để xem lại, xáo trộn và nhảy nhanh bằng **Lưới câu**. Nút **Làm lại** xóa các đáp án luyện tập trong phạm vi đang chọn.
+- **Thi thử** tạo đề ngẫu nhiên theo phạm vi, số câu và thời lượng đã chọn. Sau khi nộp, có thể xem điểm, đọc lời giải và ôn lại các câu sai.
+- **Thống kê & Sổ tay** hiển thị tiến độ luyện tập và lưu câu đã trả lời sai. Câu được gỡ khỏi sổ tay khi bạn trả lời đúng.
+- Tiến độ được lưu trong trình duyệt. Dùng **Sao lưu** để tải hoặc khôi phục bản JSON khi chuyển trình duyệt hoặc thiết bị.
 
 ## Chạy trên máy
 
@@ -29,7 +30,10 @@ python -m http.server 8000
 
 ## Cấu trúc và triển khai
 
-- `index.html` chứa giao diện, ngân hàng câu hỏi, logic chấm điểm và lưu tiến độ.
+- `index.html` và `styles.css` chứa giao diện.
+- `questions.js` giữ ngân hàng câu hỏi và thứ tự lựa chọn cố định để tương thích với tiến độ từ phiên bản trước.
+- `theory.js` chứa phần tóm tắt và ghi nguồn theo slide bài giảng.
+- `app.js` xử lý luyện tập, thi thử, thống kê và lưu tiến độ.
 - `.nojekyll` cho phép GitHub Pages phục vụ dự án dưới dạng tệp tĩnh.
 - `.gitattributes` giữ nguyên cách xuống dòng của `index.html` khi đưa tệp vào Git.
 
