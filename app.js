@@ -69,7 +69,7 @@ function loadProgress() {
 
 let progress = loadProgress();
 let currentTab = "practice";
-let currentTopic = THEORY_TOPICS[0].id;
+let currentTopic = "ch1";
 let exam = null;
 let timer;
 
@@ -131,6 +131,11 @@ function showTab(name, focusTab = false) {
     if (active && focusTab) tab.focus();
   }
   if (name === "stats") renderStats();
+  if (name === "theory" && !location.hash.startsWith("#ly-thuyet")) {
+    history.replaceState(null, "", `#ly-thuyet-${currentTopic}`);
+  } else if (name !== "theory" && location.hash.startsWith("#ly-thuyet")) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   window.scrollTo(0, 0);
 }
 
@@ -334,33 +339,78 @@ function startReview(ids, label, firstId = null) {
 }
 
 function renderTheory() {
-  $("topic-list").replaceChildren(...THEORY_TOPICS.map((topic, index) => {
+  $("topic-list").replaceChildren(...THEORY_TOPICS.map((topic) => {
     const pick = button(undefined, "topic-button", () => {
       currentTopic = topic.id;
+      history.replaceState(null, "", `#ly-thuyet-${topic.id}`);
       renderTheory();
-      $("topic-list").children[index].focus();
+      focusTheoryHeading($("theory-title"));
     });
-    pick.append(node("span", chapterLabel(topic.id), "muted"), node("strong", topic.title));
+    pick.append(node("span", topic.label ?? chapterLabel(topic.id), "muted"), node("strong", topic.title));
     if (topic.id === currentTopic) pick.setAttribute("aria-current", "true");
     return pick;
   }));
   const topic = THEORY_TOPICS.find(({ id }) => id === currentTopic);
   const content = $("theory-content");
-  content.replaceChildren(node("h3", topic.title), node("p", topic.summary, "muted"));
-  for (const { title, points } of topic.sections) {
-    const section = node("section");
-    const list = node("ul");
-    list.append(...points.map((point) => node("li", point)));
-    section.append(node("h4", title), list);
-    content.append(section);
-  }
-  content.append(
-    node("small", `Nguồn: ${topic.source}`, "muted"),
-    button(`Luyện tập ${chapterLabel(topic.id).toLowerCase()}`, "btn btn-primary", () => {
+  const heading = node("h3", topic.title);
+  heading.id = "theory-title";
+  heading.tabIndex = -1;
+  const overview = node("div", undefined, "theory-overview");
+  overview.append(heading, node("p", topic.summary, "muted"), node("small", topic.source, "muted"));
+  if (Object.hasOwn(chapterItems, topic.id)) {
+    overview.append(button(`Luyện tập ${chapterLabel(topic.id).toLowerCase()}`, "btn btn-primary", () => {
       setPractice(topic.id);
       showTab("practice", true);
-    })
-  );
+    }));
+  }
+
+  const outline = node("details", undefined, "theory-outline");
+  outline.open = true;
+  const links = node("ul");
+  outline.append(node("summary", `Mục lục · ${topic.sections.length} mục`), links);
+  content.replaceChildren(overview, outline);
+  topic.sections.forEach(({ title, points, source, example }, index) => {
+    const section = node("section", undefined, "theory-section");
+    const sectionHeading = node("h4", title);
+    sectionHeading.id = `ly-thuyet-${topic.id}-muc-${index + 1}`;
+    sectionHeading.tabIndex = -1;
+    section.setAttribute("aria-labelledby", sectionHeading.id);
+    const link = node("a", title);
+    link.href = `#${sectionHeading.id}`;
+    const entry = node("li");
+    entry.append(link);
+    links.append(entry);
+    const list = node("ul");
+    list.append(...points.map((point) => node("li", point)));
+    section.append(sectionHeading, list);
+    if (example) {
+      const workedExample = node("div", undefined, "theory-example");
+      workedExample.append(node("strong", "Ví dụ"), node("p", example));
+      section.append(workedExample);
+    }
+    if (source) section.append(node("small", source, "muted"));
+    content.append(section);
+  });
+}
+
+function focusTheoryHeading(heading) {
+  heading.focus({ preventScroll: true });
+  const headerBottom = document.querySelector(".app-header").getBoundingClientRect().bottom;
+  window.scrollTo(0, window.scrollY + heading.getBoundingClientRect().top - headerBottom - 16);
+}
+
+function openTheoryFromHash() {
+  const match = location.hash.match(/^#ly-thuyet(?:-(intro|ch[1-6])(?:-muc-\d+)?)?$/);
+  if (!match) return;
+  const topic = match[1] ?? "ch1";
+  if (!THEORY_TOPICS.some(({ id }) => id === topic)) return;
+  if (currentTopic !== topic) {
+    currentTopic = topic;
+    renderTheory();
+  }
+  if (currentTab !== "theory") showTab("theory");
+  const section = $(location.hash.slice(1));
+  if (section) focusTheoryHeading(section);
 }
 
 function renderStats() {
@@ -712,3 +762,5 @@ $("bank-count").textContent = `${ALL_ITEMS.length} câu trắc nghiệm · ${CHA
 applyAppearance();
 renderTheory();
 renderPractice();
+openTheoryFromHash();
+window.addEventListener("hashchange", openTheoryFromHash);

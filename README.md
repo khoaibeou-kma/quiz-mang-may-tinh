@@ -1,20 +1,23 @@
 # Ôn thi Mạng máy tính
 
-Trang ôn tập gồm **300 câu trắc nghiệm** chia đều cho ba chương, phần tóm tắt bài giảng và đề thi thử có bấm giờ. Mỗi câu có bốn lựa chọn và lời giải. Các câu tính toán trình bày công thức và các bước làm.
+Trang ôn tập có **lý thuyết theo đề cương và sáu chương bài giảng**, **300 câu trắc nghiệm** cho ba chương đầu và đề thi thử có bấm giờ. Mỗi câu có bốn lựa chọn và lời giải. Các câu tính toán trình bày công thức và các bước làm.
 
 **[Làm quiz trực tuyến](https://khoaibeou-kma.github.io/quiz-mang-may-tinh/)**
 
 ## Nội dung ôn tập
 
-| Chương | Chủ đề | Số câu |
+| Chương | Chủ đề | Số câu luyện tập |
 | --- | --- | ---: |
 | 1 | Tổng quan mạng máy tính, thông lượng và độ trễ | 100 |
 | 2 | Mô hình mạng, giao thức và địa chỉ IP | 100 |
 | 3 | Tầng truy nhập mạng, Ethernet, LAN và VLAN | 100 |
+| 4 | Tầng liên mạng, định tuyến IP và WAN | — |
+| 5 | Tầng giao vận, TCP và UDP | — |
+| 6 | Tầng ứng dụng, HTTP, FTP và thư điện tử | — |
 
 ## Cách sử dụng
 
-- **Lý thuyết** tóm tắt kiến thức và công thức theo từng chương, kèm nút chuyển sang câu hỏi của chương đó.
+- [**Lý thuyết**](https://khoaibeou-kma.github.io/quiz-mang-may-tinh/#ly-thuyet) diễn giải các mục trong bài giảng, có công thức, ví dụ, nguồn theo slide và liên kết đến từng mục. Ba chương đầu có nút chuyển thẳng sang luyện tập.
 - **Luyện tập** chấm ngay từng câu. Có thể lọc câu, đánh dấu để xem lại, xáo trộn và nhảy nhanh bằng **Lưới câu**. Nút **Làm lại** xóa các đáp án luyện tập trong phạm vi đang chọn.
 - **Thi thử** tạo đề ngẫu nhiên theo phạm vi, số câu và thời lượng đã chọn. Sau khi nộp, có thể xem điểm, đọc lời giải và ôn lại các câu sai.
 - **Thống kê & Sổ tay** hiển thị tiến độ luyện tập và lưu câu đã trả lời sai. Câu được gỡ khỏi sổ tay khi bạn trả lời đúng.
@@ -32,7 +35,7 @@ python -m http.server 8000
 
 - `index.html` và `styles.css` chứa giao diện.
 - `questions.js` giữ ngân hàng câu hỏi và thứ tự lựa chọn cố định để tương thích với tiến độ từ phiên bản trước.
-- `theory.js` chứa phần tóm tắt và ghi nguồn theo slide bài giảng.
+- `theory.js` chứa đề cương, lý thuyết sáu chương, công thức, ví dụ và nguồn theo slide bài giảng.
 - `app.js` xử lý luyện tập, thi thử, thống kê và lưu tiến độ.
 - `.nojekyll` cho phép GitHub Pages phục vụ dự án dưới dạng tệp tĩnh.
 - `.gitattributes` giữ nguyên cách xuống dòng của `index.html` khi đưa tệp vào Git.
